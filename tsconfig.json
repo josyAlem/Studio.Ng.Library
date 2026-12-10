@@ -14,7 +14,7 @@
     "declaration": false,
     "downlevelIteration": true,
     "experimentalDecorators": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "importHelpers": true,
@@ -23,14 +23,14 @@
         "dist/studio-ui-tmpl/studio-ui-tmpl",
         "dist/studio-ui-tmpl"
       ],
-      "@studioUiTmplPath/*":["./projects/studio-ui-tmpl/src/lib/*"]
+      "@studioUiTmplPath/*": [
+        "./projects/studio-ui-tmpl/src/lib/*"
+      ]
     },
-    "target": "es2017",
+    "target": "ES2022",
+    "ignoreDeprecations": "6.0",
     "module": "es2020",
-    "lib": [
-      "es2020",
-      "dom"
-    ]
+    "useDefineForClassFields": false
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

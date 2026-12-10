@@ -10,10 +10,12 @@
   ></studio-ui-tmpl-form>
 </div>
 
-<div class="grid-container" *ngIf="localDataSource.columns.length > 0">
-  <studio-ui-tmpl-grid
-    [inputDataSource]="dataSource"
-    (onLoadPage)="loadPage($event)"
-  >
-  </studio-ui-tmpl-grid>
-</div>
+@if (localDataSource.columns.length > 0) {
+  <div class="grid-container">
+    <studio-ui-tmpl-grid
+      [inputDataSource]="dataSource"
+      (onLoadPage)="loadPage($event)"
+      >
+    </studio-ui-tmpl-grid>
+  </div>
+}
