@@ -2,18 +2,19 @@ import {
   Component, EventEmitter, Input, OnChanges, OnInit, Output
 } from '@angular/core';
 import {
-  FormControl, FormGroup, ValidationErrors
+  UntypedFormControl, UntypedFormGroup, ValidationErrors
 } from '@angular/forms';
-import { distinct } from 'rxjs/operators';
+import { distinct } from 'rxjs';
 import * as _ from 'underscore';
 import * as sharedEnums from '../../utils/enums';
 import * as interfaces from '../../utils/interfaces';
 import * as sharedStatics from '../../utils/statics';
 
 @Component({
-  selector: 'studio-ui-tmpl-form',
-  templateUrl: './tmpl-form.html',
-  styleUrls: ['./tmpl-form.scss'],
+    selector: 'studio-ui-tmpl-form',
+    templateUrl: './tmpl-form.html',
+    styleUrls: ['./tmpl-form.scss'],
+    standalone: false
 })
 export class TmplFormComponent implements OnChanges, OnInit {
   constructor() { }
@@ -25,7 +26,7 @@ export class TmplFormComponent implements OnChanges, OnInit {
 
   _submitFormTitle: string = 'SAVE';
   _validationMsg: string = '';
-  _localDataForm!: FormGroup;
+  _localDataForm!: UntypedFormGroup;
   _localDataModel!: interfaces.IDataModel;
 
   sharedFormCtrlType: any;
@@ -50,9 +51,9 @@ export class TmplFormComponent implements OnChanges, OnInit {
   }
 
   initSampleForm(): void {
-    this._localDataForm = new FormGroup({});
+    this._localDataForm = new UntypedFormGroup({});
     this._localDataModel.fields.forEach((fld) => {
-      var frmCtrl = new FormControl(this.setFormCtrlDefaultValue(fld));
+      var frmCtrl = new UntypedFormControl(this.setFormCtrlDefaultValue(fld));
       this.updateControlValueByType(fld, frmCtrl);
       let fieldModel = _.findWhere(this._localDataModel.validators || [], {
         name: fld.name,
@@ -66,7 +67,7 @@ export class TmplFormComponent implements OnChanges, OnInit {
     if (this.formData != null) this._localDataForm.patchValue(this.formData);
     else this._localDataForm.updateValueAndValidity();
   }
-  updateControlValueByType(fld: interfaces.IDataModelField, frmCtrl: FormControl) {
+  updateControlValueByType(fld: interfaces.IDataModelField, frmCtrl: UntypedFormControl) {
     frmCtrl.valueChanges.pipe(distinct()).subscribe((value) => {
       switch (fld.dataType) {
         case 'number': {

@@ -6,9 +6,10 @@ import { AppDataService } from '../../app-data/app-data.service';
 import { sampleRequestModel } from '../model/requestModel';
 import { Contact } from '../model/responseModel';
 @Component({
-  selector: 'app-sample-page',
-  templateUrl: './sample-page.component.html',
-  styleUrls: ['./sample-page.component.scss']
+    selector: 'app-sample-page',
+    templateUrl: './sample-page.component.html',
+    styleUrls: ['./sample-page.component.scss'],
+    standalone: false
 })
 export class SamplePageComponent implements OnInit {
   constructor(private _dataSvc: AppDataService) {

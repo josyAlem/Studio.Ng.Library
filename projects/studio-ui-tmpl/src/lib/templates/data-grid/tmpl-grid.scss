@@ -16,7 +16,7 @@ td.mat-column-select,td.mat-column-expand,td.mat-column-ctxMenu {
     color: blue;
   }
 
-    .mat-form-field {
+    .mat-mdc-form-field {
     font-size: 14px;
     width: 100%;
   }
@@ -60,12 +60,12 @@ td.mat-column-select,td.mat-column-expand,td.mat-column-ctxMenu {
     border: #e2e2e2 1px solid;
 
   }
-  th.mat-header-cell{
+  th.mat-mdc-header-cell{
 font-size: 13px;
 color:black;
 text-align: center !important;
 }
-  .mat-cell{
+  .mat-mdc-cell{
     text-align: center !important;
   }
 
@@ -73,6 +73,6 @@ text-align: center !important;
     font-size: 24px;
 padding:10px;
   }
-  th.mat-header-cell:first-of-type, td.mat-cell:first-of-type, td.mat-footer-cell:first-of-type {
+  th.mat-mdc-header-cell:first-of-type, td.mat-mdc-cell:first-of-type, td.mat-mdc-footer-cell:first-of-type {
     padding-left: 14px !important;
 }

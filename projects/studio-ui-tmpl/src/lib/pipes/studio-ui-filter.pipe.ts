@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'studioUiFilterPipe'
+    name: 'studioUiFilterPipe',
+    standalone: false
 })
 export class StudioUiFilterPipe implements PipeTransform {
 
